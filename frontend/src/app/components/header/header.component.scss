@@ -1,0 +1,12 @@
+header {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+nav {
+  max-width: 1200px;
+}
+
+.router-link-active {
+  color: #2563eb !important;
+  font-weight: 600;
+}

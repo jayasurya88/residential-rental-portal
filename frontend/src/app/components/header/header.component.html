@@ -1,0 +1,67 @@
+<header class="bg-white shadow-md sticky top-0 z-50">
+  <nav class="container mx-auto px-4 py-4">
+    <div class="flex justify-between items-center">
+      <!-- Logo -->
+      <div class="flex items-center">
+        <a routerLink="/" class="text-2xl font-bold text-blue-600 hover:text-blue-700 transition-colors">
+          KOTS Rental
+        </a>
+      </div>
+
+      <!-- Navigation Links -->
+      <div class="hidden md:flex items-center space-x-6">
+        <a routerLink="/" class="text-gray-700 hover:text-blue-600 transition-colors">Home</a>
+        <a routerLink="/units" class="text-gray-700 hover:text-blue-600 transition-colors">Browse Units</a>
+        
+        <!-- Authenticated User Links -->
+        <ng-container *ngIf="isLoggedIn">
+          <a routerLink="/bookings" class="text-gray-700 hover:text-blue-600 transition-colors">My Bookings</a>
+          <a routerLink="/profile" class="text-gray-700 hover:text-blue-600 transition-colors">Profile</a>
+          <button (click)="logout()" class="text-red-600 hover:text-red-700 transition-colors">
+            Logout
+          </button>
+        </ng-container>
+        
+        <!-- Guest Links -->
+        <ng-container *ngIf="!isLoggedIn">
+          <a routerLink="/login" class="text-gray-700 hover:text-blue-600 transition-colors">Login</a>
+          <a routerLink="/register" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+            Register
+          </a>
+        </ng-container>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <div class="md:hidden">
+        <button class="text-gray-700 hover:text-blue-600 focus:outline-none">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="md:hidden mt-4 pb-4 border-t border-gray-200 pt-4">
+      <div class="flex flex-col space-y-3">
+        <a routerLink="/" class="text-gray-700 hover:text-blue-600 transition-colors">Home</a>
+        <a routerLink="/units" class="text-gray-700 hover:text-blue-600 transition-colors">Browse Units</a>
+        
+        <ng-container *ngIf="isLoggedIn">
+          <a routerLink="/bookings" class="text-gray-700 hover:text-blue-600 transition-colors">My Bookings</a>
+          <a routerLink="/profile" class="text-gray-700 hover:text-blue-600 transition-colors">Profile</a>
+          <button (click)="logout()" class="text-red-600 hover:text-red-700 transition-colors text-left">
+            Logout
+          </button>
+        </ng-container>
+        
+        <ng-container *ngIf="!isLoggedIn">
+          <a routerLink="/login" class="text-gray-700 hover:text-blue-600 transition-colors">Login</a>
+          <a routerLink="/register" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors inline-block text-center">
+            Register
+          </a>
+        </ng-container>
+      </div>
+    </div>
+  </nav>
+</header>

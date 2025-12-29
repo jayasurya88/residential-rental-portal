@@ -1,0 +1,76 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15
+    container_name: kots_postgres
+    environment:
+      POSTGRES_DB: kots_rental
+      POSTGRES_USER: kots_user
+      POSTGRES_PASSWORD: kots_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - kots_network
+
+  # Flask Backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: kots_backend
+    environment:
+      DATABASE_URL: postgresql://kots_user:kots_password@postgres:5432/kots_rental
+      JWT_SECRET_KEY: your-secret-key-here
+      FLASK_ENV: development
+    ports:
+      - "5000:5000"
+    depends_on:
+      - postgres
+    volumes:
+      - ./backend:/app
+    networks:
+      - kots_network
+
+  # Angular Frontend - User Portal
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: kots_frontend
+    ports:
+      - "4200:4200"
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    networks:
+      - kots_network
+
+  # Angular Admin Portal
+  admin-portal:
+    build:
+      context: ./admin-portal
+      dockerfile: Dockerfile
+    container_name: kots_admin_portal
+    ports:
+      - "4201:4200"
+    depends_on:
+      - backend
+    volumes:
+      - ./admin-portal:/app
+      - /app/node_modules
+    networks:
+      - kots_network
+
+volumes:
+  postgres_data:
+
+networks:
+  kots_network:
+    driver: bridge
